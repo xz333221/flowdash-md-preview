@@ -19,6 +19,29 @@ describe('createPreview()', () => {
     expect(THEME_PRESETS['phycat-sky']).toContain('.hljs-title')
   })
 
+  it('渐变标题内的行内代码、kbd、del 与链接有可读颜色', () => {
+    const gradientThemes = Object.entries(THEME_PRESETS).filter(([, css]) =>
+      css.includes('-webkit-background-clip: text')
+    )
+    expect(gradientThemes.length).toBeGreaterThan(0)
+    for (const [name, css] of gradientThemes) {
+      for (let level = 1; level <= 6; level += 1) {
+        const codeRule = new RegExp(
+          `\\.md-preview h${level} code[^{]*\\{[^}]*color:\\s*(?!transparent)(#[\\da-f]{3,8})[^}]*\\}`,
+          'i'
+        )
+        const match = css.match(codeRule)
+        expect(match, `${name} 缺少 h${level} code 的前景色`).not.toBeNull()
+        expect(css).toMatch(
+          new RegExp(`\\.md-preview h${level} code[^{]*\\{[^}]*-webkit-text-fill-color:\\s*${match?.[1]}`, 'i')
+        )
+        expect(css).toMatch(new RegExp(`\\.md-preview h${level} kbd[^{]*\\{[^}]*color:\\s*${match?.[1]}`, 'i'))
+        expect(css).toMatch(new RegExp(`\\.md-preview h${level} del[^{]*\\{[^}]*color:\\s*${match?.[1]}`, 'i'))
+        expect(css).toMatch(new RegExp(`\\.md-preview h${level} a[^{]*\\{[^}]*color:\\s*(?!transparent)#`, 'i'))
+      }
+    }
+  })
+
   it('挂载到选择器指向的节点并渲染初始内容', () => {
     const preview = createPreview('#preview', { initialValue: '# hello' })
     expect(preview.element).toBe(host)

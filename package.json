@@ -1,6 +1,6 @@
 {
   "name": "flowdash-md-preview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A framework-agnostic Markdown preview renderer: render Markdown to HTML and mount a live, themeable preview panel anywhere.",
   "type": "module",
   "main": "./dist/index.cjs",

@@ -227,6 +227,12 @@ function createDocumentTheme(palette: ThemePalette): string {
     ? `background: linear-gradient(90deg, ${palette.accent}, ${palette.text}); -webkit-background-clip: text; background-clip: text; color: transparent;`
     : `color: ${palette.text};`
   const syntax = getSyntaxPalette(palette.background)
+  const headingCodeSelector = [1, 2, 3, 4, 5, 6]
+    .map((level) => `.${DEFAULT_CLASS} h${level} code, .${DEFAULT_CLASS} h${level} kbd, .${DEFAULT_CLASS} h${level} del`)
+    .join(',\n')
+  const headingLinkSelector = [1, 2, 3, 4, 5, 6]
+    .map((level) => `.${DEFAULT_CLASS} h${level} a`)
+    .join(',\n')
   return `
 .${DEFAULT_CLASS} {
   box-sizing: border-box;
@@ -260,6 +266,8 @@ function createDocumentTheme(palette: ThemePalette): string {
 .${DEFAULT_CLASS} hr { height: 1px; margin: 1.8em 0; border: 0; background: ${palette.border}; }
 .${DEFAULT_CLASS} blockquote { padding: 0 1em; color: ${palette.muted}; border-left: .25em solid ${palette.accent}; }
 .${DEFAULT_CLASS} code { padding: .2em .4em; font-size: .9em; background: ${palette.code}; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+${headingCodeSelector} { color: ${palette.text}; -webkit-text-fill-color: ${palette.text}; }
+${headingLinkSelector} { color: ${palette.accent}; -webkit-text-fill-color: ${palette.accent}; }
 .${DEFAULT_CLASS} pre { padding: 14px 16px; overflow: auto; background: ${palette.surface}; border: 1px solid ${palette.border}; border-radius: 10px; }
 .${DEFAULT_CLASS} pre code { padding: 0; background: none; font-size: .875em; }
 .${DEFAULT_CLASS} table { display: block; width: max-content; max-width: 100%; overflow: auto; border-collapse: collapse; }
